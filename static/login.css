@@ -1,0 +1,453 @@
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* =========================================================
+   ACCESS GATE / LOGIN SCREEN (ASYMMETRIC SPLIT, ZERO CARDS)
+   ========================================================= */
+.gate-shell {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  background: var(--color-paper);
+}
+
+/* LEFT INSTITUTIONAL & CAPSTONE STAGE (#1F2E4A Legal Eminence) */
+.gate-stage {
+  background:
+    radial-gradient(circle at 50% 44%, rgba(248, 249, 250, 0.08) 0%, rgba(31, 46, 74, 0) 62%),
+    var(--color-accent);
+  color: var(--color-on-dark);
+  padding: var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  z-index: var(--z-raised);
+}
+
+.stage-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.stage-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-control);
+  border: var(--rule-hair) solid rgba(248, 249, 250, 0.24);
+  background: rgba(248, 249, 250, 0.05);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-on-dark);
+}
+
+.stage-brand-text {
+  font-size: var(--text-2xs);
+  font-weight: 400;
+  color: var(--color-on-dark-muted);
+  line-height: 1.35;
+}
+
+.stage-brand-text strong {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-on-dark);
+}
+
+/* CENTER INSTITUTIONAL CREST LOCKUP (UNHAS + LAB ELVIS) */
+.stage-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl);
+  z-index: var(--z-raised);
+  text-align: center;
+}
+
+.crest-lockup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.crest-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--dur-long) var(--ease-out);
+}
+
+.crest-item:hover {
+  transform: translateY(-3px);
+}
+
+.crest-img {
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 24px rgba(10, 16, 28, 0.34));
+  user-select: none;
+}
+
+.crest-img--unhas {
+  height: 124px;
+}
+
+.crest-img--elvis {
+  height: 128px;
+}
+
+.crest-divider {
+  width: 1px;
+  height: 84px;
+  background: rgba(206, 212, 218, 0.24);
+  flex-shrink: 0;
+}
+
+.stage-caption {
+  max-width: 44ch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.stage-org {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-on-dark-muted);
+}
+
+.stage-caption h2 {
+  font-size: var(--text-xl);
+  color: var(--color-on-dark);
+}
+
+.stage-caption p {
+  font-size: var(--text-xs);
+  color: var(--color-on-dark-muted);
+  line-height: 1.65;
+}
+
+/* STAGE BOTTOM HARDWARE TELEMETRY ROW */
+.stage-telemetry {
+  padding-top: var(--space-md);
+  border-top: var(--rule-hair) solid rgba(206, 212, 218, 0.18);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  font-size: var(--text-2xs);
+  color: var(--color-on-dark-muted);
+  z-index: var(--z-raised);
+}
+
+.telemetry-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-weight: 500;
+  color: var(--color-on-dark);
+}
+
+.telemetry-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-round);
+  background: var(--isa-amber-500);
+}
+
+.telemetry-dot.is-ready {
+  background: var(--isa-green-500);
+}
+
+/* RIGHT ACCESS COLUMN (#F8F9FA BORDERLESS SURFACE) */
+.gate-access {
+  padding: var(--space-3xl) var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: var(--color-paper);
+}
+
+.access-column {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.access-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.access-header h1 {
+  font-size: var(--text-2xl);
+  color: var(--color-ink);
+}
+
+.access-header p {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  max-width: 42ch;
+}
+
+/* FORM CONTROLS (16px INPUTS, CLEAN HAIRLINES, NO BOX-IN-BOX) */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.form-field label {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-leading-icon {
+  position: absolute;
+  inset-inline-start: var(--space-sm);
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.gate-input {
+  width: 100%;
+  height: 44px;
+  padding-inline: 36px var(--space-sm);
+  border: none;
+  border-bottom: 1.5px solid var(--color-rule-2);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: var(--text-md);
+  outline: none;
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+
+.gate-input--pw {
+  padding-inline-end: 42px;
+}
+
+@media (hover: hover) {
+  .gate-input:hover {
+    border-bottom-color: var(--color-ink);
+  }
+}
+
+.gate-input:focus-visible {
+  border-bottom-width: 2px;
+  border-bottom-color: var(--color-accent);
+  outline: none;
+}
+
+.gate-input[aria-invalid="true"] {
+  border-bottom-color: var(--color-bad);
+}
+
+/* Password Eye Toggle with Icon Cross-Fade (better-motion) */
+.pw-toggle {
+  position: absolute;
+  inset-inline-end: var(--space-2xs);
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-ink-2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.pw-toggle:hover {
+  color: var(--color-ink);
+}
+
+.pw-toggle:active {
+  transform: scale(0.96);
+}
+
+.pw-icon {
+  position: absolute;
+  transition:
+    opacity var(--dur-long) var(--ease-out),
+    transform var(--dur-long) var(--ease-out),
+    filter var(--dur-long) var(--ease-out);
+}
+
+.pw-icon.is-hidden {
+  opacity: 0;
+  transform: scale(0.4);
+  filter: blur(3px);
+}
+
+.form-feedback {
+  min-height: 1.4rem;
+  font-size: var(--text-2xs);
+  color: var(--color-bad);
+  font-weight: 500;
+}
+
+/* BUTTONS (ONE FILLED PRIMARY, ONE QUIET OPERATOR SECONDARY, 0.96 PRESS SCALE) */
+.btn-gate-primary {
+  height: 46px;
+  padding: 0 var(--space-lg);
+  border-radius: var(--radius-control);
+  border: var(--rule-hair) solid var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+
+.btn-gate-primary:hover {
+  background: var(--color-accent-hover);
+}
+
+.btn-gate-primary:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.btn-gate-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* OPERATOR ACCESS SECTION */
+.operator-pass {
+  padding-top: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.btn-gate-operator {
+  height: 46px;
+  padding: 0 var(--space-lg);
+  border-radius: var(--radius-control);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+
+.btn-gate-operator:hover {
+  background: var(--color-paper-3);
+  border-color: var(--color-ink);
+}
+
+.btn-gate-operator:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.btn-operator-left {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.operator-note {
+  font-size: var(--text-2xs);
+  color: var(--color-ink-2);
+  line-height: 1.5;
+}
+
+/* STAGGERED ENTRANCE CHOREOGRAPHY (better-motion: 100ms stagger, 12px Y, 4px blur, 350ms ease-out) */
+@media (prefers-reduced-motion: no-preference) {
+  .js .stagger-in {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+    animation: gateEnter var(--dur-long) var(--ease-out) forwards;
+    animation-delay: calc(var(--step, 0) * 100ms);
+  }
+
+  @keyframes gateEnter {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+}
+
+@media (max-width: 58rem) {
+  .gate-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gate-stage {
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  .crest-img--unhas {
+    height: 92px;
+  }
+
+  .crest-img--elvis {
+    height: 96px;
+  }
+
+  .crest-divider {
+    height: 60px;
+  }
+
+  .gate-access {
+    padding: var(--space-2xl) var(--space-lg);
+  }
+}

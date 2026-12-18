@@ -1,0 +1,133 @@
+:root {
+  color-scheme: light;
+
+  /* 1. PRIMITIVES — "Legal Eminence" + ISA-101 Neutral Grey Ramp */
+  --eminence-navy-950: #162238;
+  --eminence-navy-900: #1F2E4A;
+  --eminence-navy-800: #2A3D61;
+  --eminence-navy-100: #E6ECF5;
+  --eminence-navy-50: #F2F5FA;
+
+  --neutral-50: #F8F9FA;
+  --neutral-100: #EEF1F4;
+  --neutral-200: #E2E6EA;
+  --neutral-300: #CED4DA;
+  --neutral-400: #868E96;   /* >= 3.3:1 non-text boundary contrast on #F8F9FA */
+  --neutral-500: #5C646D;   /* >= 5.7:1 AA text contrast on #F8F9FA */
+  --neutral-600: #495057;   /* >= 7.8:1 AAA secondary text contrast */
+  --neutral-800: #343A40;
+  --neutral-900: #212529;
+
+  /* Strict ISA-101 Process State Primitives (Reserved for Live PLC States) */
+  --isa-red-600: #DC2626;
+  --isa-red-100: #FEE2E2;
+  --isa-amber-500: #F59E0B;
+  --isa-amber-600: #D97706;
+  --isa-amber-100: #FEF3C7;
+  --isa-green-500: #22C55E;
+  --isa-green-600: #16A34A;
+  --isa-green-100: #DCFCE7;
+
+  /* 2. SEMANTIC ROLE TOKENS (ISA-101 Light Neutral Ground) */
+  --color-paper: var(--neutral-50);
+  --color-paper-2: var(--neutral-100);
+  --color-paper-3: var(--neutral-200);
+  --color-paper-4: var(--neutral-300);
+
+  --color-ink: var(--neutral-800);
+  --color-ink-2: var(--neutral-600);
+  --color-muted: var(--neutral-500);
+  --color-on-dark: var(--neutral-50);
+  --color-on-dark-muted: var(--neutral-300);
+
+  --color-rule: var(--neutral-300);
+  --color-rule-2: var(--neutral-400);
+
+  /* Single UI Brand Accent: Legal Eminence Navy (#1F2E4A) */
+  --color-accent: var(--eminence-navy-900);
+  --color-accent-hover: var(--eminence-navy-800);
+  --color-accent-ink: var(--neutral-50);
+  --color-accent-soft: var(--eminence-navy-100);
+  --color-focus: var(--eminence-navy-900);
+
+  --color-cool: var(--eminence-navy-800);
+  --color-cool-soft: var(--eminence-navy-50);
+
+  /* Technical Signal Housing (Dark Charcoal so Red/Amber/Green pop at >7:1) */
+  --color-housing: var(--neutral-800);
+  --color-housing-deep: var(--neutral-900);
+  --color-bulb-off: #272C31;
+
+  /* Live Process Status Semantics */
+  --color-ok: var(--isa-green-600);
+  --color-ok-bright: var(--isa-green-500);
+  --color-ok-soft: var(--isa-green-100);
+  --color-warn: var(--isa-amber-600);
+  --color-warn-bright: var(--isa-amber-500);
+  --color-warn-soft: var(--isa-amber-100);
+  --color-bad: var(--isa-red-600);
+  --color-bad-soft: var(--isa-red-100);
+  --color-error: var(--isa-red-600);
+  --color-success: var(--isa-green-600);
+
+  --color-scrim: rgba(31, 46, 74, 0.36);
+
+  /* 3. TYPOGRAPHY — Consistent Poppins + Balanced 1.20 Minor Third Scale */
+  --font-display: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-outlier: "JetBrains Mono", Consolas, ui-monospace, monospace;
+
+  --text-2xs: 0.8125rem;   /* 13px — strict readability floor */
+  --text-xs: 0.875rem;     /* 14px — controls, labels, badges */
+  --text-sm: 0.9375rem;    /* 15px — compact body */
+  --text-md: 1rem;         /* 16px — inputs & standard body */
+  --text-lg: 1.2rem;       /* 19.2px — section subheads */
+  --text-xl: 1.44rem;      /* 23px — panel & view titles */
+  --text-2xl: 1.728rem;    /* 27.6px — page headings */
+  --text-display: 2.074rem;/* 33.2px — display & hero countdowns */
+
+  --tracking-display: -0.02em;
+  --tracking-subhead: -0.01em;
+  --display-weight: 600;
+
+  /* 4. SPACING SCALE (4px / 8px rhythm, group gap >= 2x inner gap) */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+
+  /* 5. MOTION & GEOMETRY (better-motion exact values) */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 150ms;
+  --dur-short: 220ms;
+  --dur-long: 350ms;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-pill: 8px;
+  --radius-round: 999px;
+  --rule-hair: 1px;
+  --shadow-card: none;
+  --shadow-border:
+    0px 0px 0px 1px oklch(0 0 0 / 0.07),
+    0px 2px 6px -1px oklch(0 0 0 / 0.06),
+    0px 10px 24px -4px oklch(0 0 0 / 0.08);
+  --shadow-float: var(--shadow-border);
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+}

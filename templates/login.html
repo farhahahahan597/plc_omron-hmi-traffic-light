@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Capstone Design — HMI Studio & Runtime Laboratorium Elektronika dan Divais Universitas Hasanuddin." />
+  <title>Capstone</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/login.css?v=9" />
+</head>
+<body>
+  <div class="gate-shell">
+    <!-- LEFT INSTITUTIONAL STAGE (#1F2E4A Legal Eminence) -->
+    <section class="gate-stage" aria-label="Identitas Capstone Universitas Hasanuddin dan Lab Elektronika dan Divais">
+      <div class="stage-top stagger-in" style="--step: 0">
+        <div class="stage-brand">
+          <span class="stage-mark" aria-hidden="true">
+            <!-- Clean Capstone Prism / Layers Icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 12 12 17 22 12" />
+              <polyline points="2 17 12 22 22 17" />
+            </svg>
+          </span>
+          <div class="stage-brand-text">
+            <strong>Capstone</strong>
+            <span>Laboratorium Elektronika dan Divais</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-hero stagger-in" style="--step: 1">
+        <div class="crest-lockup">
+          <div class="crest-item">
+            <img
+              src="/login-assets/logo-unhas-resmi-putih-png-transparan.png?v=2"
+              alt="Logo Universitas Hasanuddin"
+              class="crest-img crest-img--unhas"
+              decoding="async"
+            />
+          </div>
+          <span class="crest-divider" aria-hidden="true"></span>
+          <div class="crest-item">
+            <img
+              src="/login-assets/Elvis.png"
+              alt="Logo Laboratorium Elektronika dan Divais (Lab ELVIS)"
+              class="crest-img crest-img--elvis"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <div class="stage-caption">
+          <p class="stage-org">Modul Percobaan PLC</p>
+          <h2>HMI Studio</h2>
+          <p>
+            by Fathira Nabilasary Hairul, Nurul Hidayah Hilman, Muhammad Al Faris Ramadhan &amp; Muhammad Farhan.
+          </p>
+        </div>
+      </div>
+
+      <div class="stage-telemetry stagger-in" style="--step: 2">
+        <div class="telemetry-pill">
+          <span id="hwDot" class="telemetry-dot"></span>
+          <span id="hwStatusLabel">Memeriksa status perangkat PLC…</span>
+        </div>
+        <span>Universitas Hasanuddin</span>
+      </div>
+    </section>
+
+    <!-- RIGHT ACCESS COLUMN (#F8F9FA Alabaster Light Ground, Zero Cards) -->
+    <main class="gate-access">
+      <div class="access-column">
+        <header class="access-header stagger-in" style="--step: 0">
+          <h1>Login Konsol HMI</h1>
+          <p>
+            Masuk sebagai Admin untuk mengedit tampilan HMI, atau masuk langsung sebagai Operator.
+          </p>
+        </header>
+
+        <form id="adminLoginForm" class="login-form stagger-in" style="--step: 1" novalidate>
+          <div class="form-field">
+            <label for="inpUsername">Username</label>
+            <div class="input-wrap">
+              <svg class="input-leading-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21a8 8 0 0 0-16 0" />
+                <circle cx="12" cy="8" r="4" />
+              </svg>
+              <input
+                id="inpUsername"
+                name="username"
+                type="text"
+                class="gate-input"
+                autocomplete="username"
+                placeholder="admin"
+                value="admin"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="inpPassword">Password</label>
+            <div class="input-wrap">
+              <svg class="input-leading-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+              <input
+                id="inpPassword"
+                name="password"
+                type="password"
+                class="gate-input gate-input--pw"
+                autocomplete="current-password"
+                placeholder="Masukkan kata sandi"
+                required
+              />
+              <button
+                type="button"
+                id="btnTogglePw"
+                class="pw-toggle"
+                aria-label="Tampilkan kata sandi"
+                aria-pressed="false"
+              >
+                <svg id="iconEye" class="pw-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg id="iconEyeOff" class="pw-icon is-hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-6.4 0-10-7-10-7a18.45 18.45 0 0 1 5.06-5.94" />
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.4 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19" />
+                  <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                  <line x1="2" y1="2" x2="22" y2="22" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="loginFeedback" class="form-feedback" role="alert" aria-live="polite"></div>
+
+          <button type="submit" id="btnSubmitAdmin" class="btn-gate-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span id="btnSubmitAdminLabel">Login</span>
+          </button>
+        </form>
+
+        <section class="operator-pass stagger-in" style="--step: 2" aria-label="Akses cepat operator">
+          <button type="button" id="btnEnterOperator" class="btn-gate-operator">
+            <span class="btn-operator-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="14" rx="2" />
+                <path d="M8 21h8M12 18v3" />
+                <polygon points="10 8.5 15.5 11 10 13.5 10 8.5" fill="currentColor" stroke="none" />
+              </svg>
+              <span>Masuk sebagai Operator</span>
+            </span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </button>
+          <p class="operator-note">
+            Membuka mode <strong>Run Console</strong> untuk mengoperasikan sistem driver.
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const pwInput = document.getElementById("inpPassword");
+      const userInput = document.getElementById("inpUsername");
+      const btnTogglePw = document.getElementById("btnTogglePw");
+      const iconEye = document.getElementById("iconEye");
+      const iconEyeOff = document.getElementById("iconEyeOff");
+      const form = document.getElementById("adminLoginForm");
+      const feedback = document.getElementById("loginFeedback");
+      const btnAdmin = document.getElementById("btnSubmitAdmin");
+      const btnAdminLabel = document.getElementById("btnSubmitAdminLabel");
+      const btnOperator = document.getElementById("btnEnterOperator");
+
+      if (pwInput && userInput.value) {
+        pwInput.focus();
+      }
+
+      btnTogglePw?.addEventListener("click", () => {
+        const show = pwInput.type === "password";
+        pwInput.type = show ? "text" : "password";
+        btnTogglePw.setAttribute("aria-pressed", String(show));
+        btnTogglePw.setAttribute("aria-label", show ? "Sembunyikan kata sandi" : "Tampilkan kata sandi");
+        iconEye.classList.toggle("is-hidden", show);
+        iconEyeOff.classList.toggle("is-hidden", !show);
+      });
+
+      function clearInvalid() {
+        feedback.textContent = "";
+        userInput.removeAttribute("aria-invalid");
+        pwInput.removeAttribute("aria-invalid");
+      }
+      userInput?.addEventListener("input", clearInvalid);
+      pwInput?.addEventListener("input", clearInvalid);
+
+      form?.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        clearInvalid();
+        const username = userInput.value.trim();
+        const password = pwInput.value;
+
+        if (!username || !password) {
+          feedback.textContent = "Masukkan username dan kata sandi Admin.";
+          if (!username) userInput.setAttribute("aria-invalid", "true");
+          if (!password) pwInput.setAttribute("aria-invalid", "true");
+          return;
+        }
+
+        btnAdmin.disabled = true;
+        btnOperator.disabled = true;
+        btnAdminLabel.textContent = "Memverifikasi…";
+
+        try {
+          const res = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password }),
+          });
+          const data = await res.json();
+          if (res.ok && data.ok) {
+            window.location.href = data.redirect || "/";
+            return;
+          }
+          feedback.textContent = data.error || "Username atau kata sandi Admin tidak sesuai.";
+          pwInput.setAttribute("aria-invalid", "true");
+          pwInput.select();
+        } catch (_) {
+          feedback.textContent = "Gagal menghubungi server HMI lokal.";
+        } finally {
+          btnAdmin.disabled = false;
+          btnOperator.disabled = false;
+          btnAdminLabel.textContent = "Masuk sebagai Admin";
+        }
+      });
+
+      btnOperator?.addEventListener("click", async () => {
+        clearInvalid();
+        btnOperator.disabled = true;
+        btnAdmin.disabled = true;
+        try {
+          const res = await fetch("/api/auth/operator", { method: "POST" });
+          const data = await res.json();
+          if (res.ok && data.ok) {
+            window.location.href = data.redirect || "/";
+            return;
+          }
+          feedback.textContent = "Gagal membuka sesi Operator.";
+        } catch (_) {
+          feedback.textContent = "Gagal menghubungi server HMI lokal.";
+        } finally {
+          btnOperator.disabled = false;
+          btnAdmin.disabled = false;
+        }
+      });
+
+      async function loadHardwareStatus() {
+        const dot = document.getElementById("hwDot");
+        const lbl = document.getElementById("hwStatusLabel");
+        try {
+          const res = await fetch("/api/auth/status");
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data.usb_sysmac?.driver_ready) {
+            dot.classList.add("is-ready");
+            lbl.textContent = "Perangkat PLC USB terdeteksi & siap";
+          } else if (data.usb_sysmac?.detected) {
+            lbl.textContent = "Perangkat PLC USB terdeteksi (perlu driver WinUSB)";
+          } else if (data.plc_mode === "SIMULATOR") {
+            dot.classList.add("is-ready");
+            lbl.textContent = "Simulator Internal siap";
+          } else {
+            lbl.textContent = `Mode ${data.plc_mode || "PLC"} aktif`;
+          }
+        } catch (_) {
+          lbl.textContent = "Server lokal HMI aktif";
+        }
+      }
+      loadHardwareStatus();
+    })();
+  </script>
+</body>
+</html>

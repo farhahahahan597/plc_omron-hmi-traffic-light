@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# PyInstaller build artifacts
+build/
+dist/
+
+# Secrets & local runtime auth config
+projects/.session_key
+projects/auth_config.json
+
+# Large binaries / installers
+drivers/*.exe
+
+# Report documents, references, and generated images
+laporan/
+
+# IDE / Agent metadata
+.agents/
+.hallmark/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
